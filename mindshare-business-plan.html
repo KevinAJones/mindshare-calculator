@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mindshare · Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Mindshare-inspired Business Plan Calculator */
+
+:root {
+  --bg: #0e0f12;
+  --surface: #16181d;
+  --surface-2: #1c1f26;
+  --ink: #f4eee0;
+  --ink-dim: #b9b3a4;
+  --ink-muted: #7a766c;
+  --gold: #d4af5d;
+  --gold-bright: #e8c878;
+  --gold-deep: #a8842f;
+  --hairline: rgba(244, 238, 224, 0.08);
+  --hairline-strong: rgba(244, 238, 224, 0.18);
+  --shadow-lift: 0 30px 60px -30px rgba(0,0,0,0.6);
+
+  --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --sans: "Inter", -apple-system, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #f5f1e8;
+  --surface: #ffffff;
+  --surface-2: #faf6ec;
+  --ink: #1a1a1a;
+  --ink-dim: #4a4a4a;
+  --ink-muted: #8a857a;
+  --hairline: rgba(20,20,20,0.08);
+  --hairline-strong: rgba(20,20,20,0.18);
+  --gold: #b08a35;
+  --gold-bright: #c89e4a;
+  --gold-deep: #8a6a25;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.dash-side, .dash-main { min-width: 0; }
+.section, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; max-width: 100%; }
+
+input, button, select { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+/* ================= WIZARD ================= */
+.wizard-shell {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(1200px 600px at 70% 20%, rgba(212,175,93,0.08), transparent 60%),
+    radial-gradient(800px 500px at 20% 80%, rgba(212,175,93,0.04), transparent 60%),
+    var(--bg);
+}
+.wizard-card {
+  width: 100%; max-width: 720px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 56px 56px 40px;
+  box-shadow: var(--shadow-lift);
+  position: relative;
+}
+.wizard-progress { display: flex; gap: 8px; margin-bottom: 32px; }
+.wizard-dot { flex: 1; height: 2px; background: var(--hairline-strong); transition: background .3s; }
+.wizard-dot.on { background: var(--gold); }
+.wizard-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px; letter-spacing: 0.18em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.wizard-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1; font-weight: 500;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+.wizard-sub {
+  font-size: 1.05rem; line-height: 1.5;
+  color: var(--ink-dim); margin: 0 0 36px;
+}
+.wizard-body { min-height: 220px; }
+.wizard-big-number {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 500;
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
+}
+.wizard-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+@media (max-width: 600px) { .wizard-two-col { grid-template-columns: 1fr; gap: 24px; } }
+.wizard-callout {
+  margin-top: 24px; padding: 16px 20px;
+  background: var(--surface-2);
+  border-left: 2px solid var(--gold);
+  font-size: 0.95rem;
+}
+.wizard-coach {
+  margin-top: 22px; font-size: 0.92rem;
+  color: var(--ink-dim); font-style: italic; line-height: 1.55;
+  border-top: 1px solid var(--hairline); padding-top: 18px;
+}
+.wizard-mix-display {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+}
+.mix-side { display: flex; flex-direction: column; }
+.mix-side.right { align-items: flex-end; }
+.mix-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.mix-pct { font-family: var(--serif); font-size: 1.8rem; color: var(--gold); }
+.mix-bar {
+  flex: 1; height: 4px; background: var(--hairline-strong); border-radius: 999px; overflow: hidden;
+}
+.mix-fill { height: 100%; background: var(--gold); transition: width .3s; }
+.wizard-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--hairline);
+}
+.wizard-skip {
+  position: absolute; top: 20px; right: 24px;
+  color: var(--ink-muted); font-size: 12px;
+  font-family: var(--mono); letter-spacing: 0.08em;
+}
+.wizard-skip:hover { color: var(--gold); }
+
+.btn-primary {
+  background: var(--gold); color: #14110a;
+  padding: 12px 28px; border-radius: 2px;
+  font-weight: 600; font-size: 14px; letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+.btn-primary:hover { background: var(--gold-bright); }
+.btn-ghost {
+  color: var(--ink-dim); padding: 12px 18px; font-size: 14px;
+  font-family: var(--mono); letter-spacing: 0.04em;
+}
+.btn-ghost:hover { color: var(--gold); }
+
+/* ================= DASHBOARD ================= */
+.dash { min-height: 100vh; }
+.dash-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(14,15,18,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+[data-theme="light"] .dash-header { background: rgba(245,241,232,0.92); }
+.dash-header-inner {
+  max-width: 1440px; margin: 0 auto; padding: 18px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 2px;
+  background: var(--gold); color: #14110a;
+  display: grid; place-items: center;
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 600;
+}
+.brand-name {
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.22em;
+  font-weight: 600;
+}
+.brand-tag {
+  font-family: var(--serif); font-style: italic;
+  font-size: 13px; color: var(--ink-muted);
+}
+.header-actions { display: flex; gap: 10px; align-items: center; }
+.header-select {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
+  padding: 8px 32px 8px 14px; border-radius: 2px;
+  font-size: 13px; font-family: var(--mono); letter-spacing: 0.04em;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4af5d' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+}
+.btn-primary-sm {
+  background: var(--gold); color: #14110a;
+  padding: 9px 18px; border-radius: 2px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.btn-primary-sm:hover { background: var(--gold-bright); }
+.btn-ghost-sm {
+  color: var(--ink-dim); padding: 9px 14px; font-size: 12px;
+  font-family: var(--mono); letter-spacing: 0.04em;
+  border: 1px solid var(--hairline-strong); border-radius: 2px;
+}
+.btn-ghost-sm:hover { color: var(--gold); border-color: var(--gold); }
+
+.dash-body {
+  max-width: 1440px; margin: 0 auto;
+  display: grid; grid-template-columns: 320px 1fr; gap: 0;
+}
+.dash-body > * { min-width: 0; }
+@media (max-width: 1024px) {
+  .dash-body { grid-template-columns: 1fr; }
+}
+
+/* Sidebar */
+.dash-side {
+  border-right: 1px solid var(--hairline);
+  padding: 32px 28px;
+  position: sticky; top: 75px;
+  align-self: start;
+  max-height: calc(100vh - 75px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+@media (max-width: 1024px) {
+  .dash-side { position: static; border-right: 0; border-bottom: 1px solid var(--hairline); max-height: none; }
+}
+
+.section-nav { display: flex; flex-direction: column; gap: 2px; margin-bottom: 32px; }
+.nav-link {
+  display: flex; align-items: center; gap: 14px;
+  padding: 8px 0;
+  font-size: 14px; color: var(--ink-dim);
+  text-decoration: none; font-weight: 500;
+  border-bottom: 1px solid var(--hairline);
+  transition: color .2s;
+}
+.nav-link:hover { color: var(--ink); }
+.nav-link.on { color: var(--gold); }
+.nav-num {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--ink-muted); letter-spacing: 0.1em;
+}
+.nav-link.on .nav-num { color: var(--gold); }
+
+.side-block { margin-bottom: 32px; }
+.side-block-title {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-muted); margin-bottom: 14px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--hairline);
+}
+
+/* Sliders */
+.slider-row { margin-bottom: 16px; }
+.slider-row-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.slider-label {
+  font-size: 12px; color: var(--ink-dim);
+  font-weight: 500;
+}
+.slider-value {
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ms-range {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 4px; background: transparent; cursor: pointer;
+}
+.ms-range::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 999px;
+  background: linear-gradient(to right, var(--fill, var(--gold)) var(--pct, 50%), var(--hairline-strong) var(--pct, 50%));
+}
+.ms-range::-moz-range-track { height: 2px; background: var(--hairline-strong); border-radius: 999px; }
+.ms-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--thumb, var(--gold)); border: 0;
+  margin-top: -6px;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.4);
+}
+.ms-range::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--thumb, var(--gold)); border: 0;
+}
+
+.alloc-bar {
+  display: flex; height: 4px; border-radius: 999px; overflow: hidden;
+  background: var(--hairline-strong); margin-bottom: 16px;
+}
+
+/* ================= MAIN ================= */
+.dash-main { padding: 0 48px 80px; }
+@media (max-width: 768px) { .dash-main { padding: 0 20px 60px; } }
+
+.hero {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 60px;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  line-height: 1.05; letter-spacing: -0.02em;
+  margin: 0 0 28px;
+}
+.hero-title .gold { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-size: 1.1rem; line-height: 1.6;
+  color: var(--ink-dim); max-width: 620px; margin: 0;
+}
+
+.section { margin-bottom: 80px; }
+.section-head { margin-bottom: 28px; }
+.section-eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin: 0; letter-spacing: -0.01em;
+}
+
+/* Grids */
+.grid-2, .grid-3, .grid-4 { min-width: 0; }
+.grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Stat tiles */
+.stat-tile {
+  padding: 24px 22px;
+  border: 1px solid;
+  border-radius: 3px;
+  background: var(--surface);
+}
+.stat-tile-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+.stat-tile-value {
+  font-family: var(--serif); font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1;
+}
+.stat-tile-sub {
+  font-size: 11px; color: var(--ink-muted);
+  margin-top: 8px; font-style: italic;
+}
+
+/* Funnel */
+.funnel-card {
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.funnel-card.dark .funnel-head { background: #0a0b0e; color: var(--ink); }
+.funnel-card.gold .funnel-head { background: var(--gold); color: #14110a; }
+[data-theme="light"] .funnel-card.dark .funnel-head { background: #1a1a1a; color: #f4eee0; }
+.funnel-head {
+  padding: 22px 24px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.funnel-side {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; opacity: 0.7;
+}
+.funnel-pct {
+  font-family: var(--serif); font-size: 1.6rem;
+  font-weight: 500; margin-top: 4px;
+}
+.funnel-gci {
+  font-family: var(--serif); font-size: 1.3rem;
+  font-weight: 500;
+}
+.funnel-rows { padding: 8px 24px 16px; }
+.funnel-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--hairline);
+}
+.funnel-row:last-child { border-bottom: 0; }
+.funnel-row-label { font-size: 13px; color: var(--ink-dim); }
+.funnel-row-value {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 500;
+}
+.funnel-row.top .funnel-row-label { color: var(--ink-dim); font-style: italic; }
+.funnel-row.hl .funnel-row-label { color: var(--gold); font-weight: 600; }
+.funnel-row.hl .funnel-row-value { color: var(--gold); font-size: 1.8rem; }
+
+/* Cadence */
+.cadence-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 3px; padding: 20px 22px;
+}
+.cadence-title {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-muted);
+  margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.cadence-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0; font-size: 13px; color: var(--ink-dim);
+}
+.cadence-row strong { color: var(--ink); font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
+.cadence-row.hl { border-top: 1px solid var(--hairline); margin-top: 6px; padding-top: 12px; }
+.cadence-row.hl span { color: var(--gold); font-weight: 600; }
+.cadence-row.hl strong { color: var(--gold); font-size: 1.4rem; }
+
+.weekly-card {
+  background: linear-gradient(135deg, #0a0b0e 0%, #16181d 100%);
+  border: 1px solid var(--gold);
+  border-radius: 3px; padding: 24px;
+  display: flex; flex-direction: column; justify-content: center;
+  text-align: center; color: var(--ink);
+}
+[data-theme="light"] .weekly-card { background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); color: #f4eee0; }
+.weekly-eyebrow {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 6px;
+}
+.weekly-big {
+  font-family: var(--serif); font-size: 4.5rem; font-weight: 500;
+  color: var(--gold); line-height: 1; letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.weekly-label { font-size: 12px; color: var(--ink-dim); margin-bottom: 18px; font-style: italic; }
+.weekly-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  border-top: 1px solid rgba(212,175,93,0.2); padding-top: 14px;
+}
+.weekly-split > div { display: flex; flex-direction: column; gap: 2px; }
+.weekly-split span {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.weekly-split strong { font-family: var(--serif); font-size: 1.4rem; color: var(--ink); font-weight: 500; }
+[data-theme="light"] .weekly-split strong { color: #f4eee0; }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px; padding: 28px;
+}
+.card-title {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 500;
+  margin: 0 0 6px; letter-spacing: -0.01em;
+}
+.card-subtitle {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-muted);
+  margin: 28px 0 14px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+.card-sub { font-size: 13px; color: var(--ink-dim); line-height: 1.55; margin: 0 0 20px; }
+
+.db-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.number-input {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.number-input span {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.number-input input {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-strong);
+  padding: 10px 12px; border-radius: 2px;
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 500;
+  outline: none;
+}
+.number-input input:focus { border-color: var(--gold); }
+
+.db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.mini-stat {
+  background: var(--surface-2); padding: 12px 14px;
+  border-radius: 2px; text-align: center;
+}
+.mini-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px;
+}
+.mini-val { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; }
+
+.db-rows { display: flex; flex-direction: column; gap: 0; margin-bottom: 18px; }
+.db-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--hairline);
+  font-size: 13px; color: var(--ink-dim);
+}
+.db-row:last-child { border-bottom: 0; }
+.db-row strong { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; }
+
+.sprint-banner {
+  background: #0a0b0e;
+  border-left: 2px solid var(--gold);
+  padding: 18px 22px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-radius: 2px;
+}
+[data-theme="light"] .sprint-banner { background: #1a1a1a; }
+.sprint-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+}
+.sprint-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; font-style: italic; }
+.sprint-num { font-family: var(--serif); font-size: 2.6rem; color: var(--gold); font-weight: 500; line-height: 1; }
+[data-theme="light"] .sprint-banner .sprint-sub { color: rgba(244,238,224,0.6); }
+
+.met-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.met-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  padding: 18px; border-radius: 2px;
+}
+.met-tile.gold {
+  background: var(--gold); color: #14110a; border-color: var(--gold);
+}
+.met-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; opacity: 0.7;
+}
+.met-val { font-family: var(--serif); font-size: 2rem; font-weight: 500; margin: 6px 0 4px; letter-spacing: -0.02em; }
+.met-sub { font-size: 11px; opacity: 0.7; font-style: italic; }
+
+.lore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lore-tile {
+  background: var(--surface-2); padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+}
+.lore-tile.dark { background: #0a0b0e; border-color: var(--gold); }
+[data-theme="light"] .lore-tile.dark { background: #1a1a1a; color: #f4eee0; }
+.lore-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px;
+}
+.lore-tile.dark .lore-label { color: rgba(244,238,224,0.6); }
+.lore-units { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+.lore-vol { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
+.lore-tile.dark .lore-vol { color: rgba(244,238,224,0.5); }
+
+/* Budget Card */
+.budget-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px; overflow: hidden;
+}
+.budget-cols { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 800px) { .budget-cols { grid-template-columns: 1fr; } }
+.budget-table { border-right: 1px solid var(--hairline); }
+.budget-table:last-child { border-right: 0; }
+.bt-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 22px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; font-weight: 600;
+}
+.budget-table.tone-rose .bt-head { background: rgba(231,111,127,0.08); color: #e76f7f; border-bottom: 1px solid rgba(231,111,127,0.25); }
+.budget-table.tone-blue .bt-head { background: rgba(122,169,255,0.08); color: #7aa9ff; border-bottom: 1px solid rgba(122,169,255,0.25); }
+.bt-bench { font-size: 10px; opacity: 0.7; letter-spacing: 0.1em; }
+.budget-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.budget-table th {
+  text-align: left; font-weight: 500;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-muted);
+  padding: 10px 14px; border-bottom: 1px solid var(--hairline);
+}
+.budget-table td { padding: 10px 14px; border-bottom: 1px solid var(--hairline); }
+.budget-table tbody tr:hover { background: var(--surface-2); }
+.budget-table .ta-c { text-align: center; }
+.budget-table .ta-r { text-align: right; }
+.budget-table .muted { color: var(--ink-muted); font-size: 10px; }
+.budget-table .mono { font-family: var(--mono); }
+.budget-table input[type="number"] {
+  width: 56px; padding: 4px 6px; border-radius: 2px;
+  background: var(--bg); border: 1px solid var(--hairline-strong);
+  text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 600;
+  color: var(--ink); outline: none;
+}
+.budget-table input[type="number"]:focus { border-color: var(--gold); }
+.budget-table tfoot td {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 600;
+  padding: 14px;
+}
+.budget-table.tone-rose tfoot { background: rgba(231,111,127,0.06); }
+.budget-table.tone-blue tfoot { background: rgba(122,169,255,0.06); }
+.budget-table.tone-rose tfoot td { color: #e76f7f; }
+.budget-table.tone-blue tfoot td { color: #7aa9ff; }
+
+.budget-bottom {
+  background: #0a0b0e;
+  padding: 24px 28px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+  border-top: 1px solid var(--gold);
+}
+[data-theme="light"] .budget-bottom { background: #1a1a1a; color: #f4eee0; }
+.bb-stat { display: flex; flex-direction: column; gap: 4px; }
+.bb-stat span {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+[data-theme="light"] .bb-stat span { color: rgba(244,238,224,0.6); }
+.bb-stat strong {
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 500;
+  color: var(--ink);
+}
+[data-theme="light"] .bb-stat strong { color: #f4eee0; }
+.bb-stat.highlight { text-align: right; }
+.bb-stat.highlight strong { font-size: 2.4rem; color: var(--gold); }
+.bb-sub { font-style: italic; font-size: 10px !important; color: var(--ink-muted) !important; }
+
+/* Footer */
+.dash-footer {
+  margin-top: 60px; padding: 32px 0;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+}
+.dash-footer > div:first-child {
+  font-family: var(--serif); font-size: 1.15rem; font-style: italic;
+  color: var(--ink-dim); max-width: 600px; margin: 0 auto;
+}
+.footer-sub {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--ink-muted); margin-top: 16px;
+}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>// Business Plan Calculator — Core Engine
+// Pure functions; no DOM. Same math as the original 3.2 calculator.
+
+const COS_CATEGORIES_DEFAULT = [
+  { id: "cos1", n: "Listing Specialist", m: 5,  c: 5  },
+  { id: "cos2", n: "Buyer Specialist",   m: 25, c: 25 },
+  { id: "cos3", n: "Other COS",          m: 0,  c: 0  },
+];
+
+const OP_CATEGORIES_DEFAULT = [
+  { id: "op1", n: "Compensation", m: 14.4, c: 14.4 },
+  { id: "op2", n: "Lead Gen",     m: 9,    c: 9    },
+  { id: "op3", n: "Occupancy",    m: 1,    c: 1    },
+  { id: "op4", n: "Education",    m: 2.5,  c: 2.5  },
+  { id: "op5", n: "Supplies",     m: 1,    c: 1    },
+  { id: "op6", n: "Tech",         m: 1,    c: 1    },
+  { id: "op7", n: "Auto",         m: 0.6,  c: 0.6  },
+  { id: "op8", n: "Equip",        m: 0.3,  c: 0.3  },
+  { id: "op9", n: "Insurance",    m: 0.2,  c: 0.2  },
+];
+
+const STATE_DEFAULTS = {
+  timeframe: 12,
+  profitGoal: 150000,
+  avgPrice: 350000,
+  commissionPct: 3.0,
+  sellerSplit: 50,
+  profitMargin: 40,
+  cosPercent: 30,
+  expensePercent: 30,
+  setShowPct: 80,
+  apptToTakenPct: 80,
+  takenToClosePct: 80,
+  currentContacts: 100,
+  metContacts: 50,
+};
+
+// ---- Formatters ----
+const fmtCurrency = (n) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(isFinite(n) ? n : 0);
+const fmtNum1 = (n) =>
+  new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(isFinite(n) ? n : 0);
+const fmtInt = (n) =>
+  new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(isFinite(n) ? n : 0);
+
+// ---- Distribute (Profit / COS / Expenses sliders) ----
+function distribute(state, source, val) {
+  val = parseFloat(val);
+  const oldP = state.profitMargin, oldC = state.cosPercent, oldE = state.expensePercent;
+  const remainder = 100 - val;
+  let next = { ...state };
+
+  if (source === "profit") {
+    const total = oldC + oldE;
+    if (total === 0) { next.cosPercent = remainder / 2; next.expensePercent = remainder / 2; }
+    else { next.cosPercent = (oldC / total) * remainder; next.expensePercent = (oldE / total) * remainder; }
+    next.profitMargin = val;
+  } else if (source === "cos") {
+    const total = oldP + oldE;
+    if (total === 0) { next.profitMargin = remainder / 2; next.expensePercent = remainder / 2; }
+    else { next.profitMargin = (oldP / total) * remainder; next.expensePercent = (oldE / total) * remainder; }
+    next.cosPercent = val;
+  } else if (source === "exp") {
+    const total = oldP + oldC;
+    if (total === 0) { next.profitMargin = remainder / 2; next.cosPercent = remainder / 2; }
+    else { next.profitMargin = (oldP / total) * remainder; next.cosPercent = (oldC / total) * remainder; }
+    next.expensePercent = val;
+  }
+  next.profitMargin = +next.profitMargin.toFixed(1);
+  next.cosPercent = +next.cosPercent.toFixed(1);
+  next.expensePercent = +(100 - next.profitMargin - next.cosPercent).toFixed(1);
+  return next;
+}
+
+// Re-scale MREA budget category percentages to match new top-level COS / Exp totals.
+function rescaleBudget(cosCats, opCats, cosTotal, opTotal) {
+  const newCos = cosCats.map((c) => ({ ...c }));
+  const newOp = opCats.map((c) => ({ ...c }));
+  let runCos = 0;
+  newCos.forEach((c, idx) => {
+    if (idx === newCos.length - 1) c.c = +(cosTotal - runCos).toFixed(1);
+    else {
+      let v = cosTotal === 0 ? 0 : +(c.m * (cosTotal / 30)).toFixed(1);
+      c.c = v;
+      runCos += v;
+    }
+  });
+  let runOp = 0;
+  newOp.forEach((c, idx) => {
+    if (idx === newOp.length - 1) c.c = +(opTotal - runOp).toFixed(1);
+    else {
+      let v = opTotal === 0 ? 0 : +(c.m * (opTotal / 30)).toFixed(1);
+      c.c = v;
+      runOp += v;
+    }
+  });
+  return { cosCats: newCos, opCats: newOp };
+}
+
+// ---- Main calculation ----
+function computePlan(state, cosCats, opCats) {
+  const margin = state.profitMargin > 0 ? state.profitMargin / 100 : 0.01;
+  const gci = state.profitGoal / margin;
+  const avgComm = state.avgPrice * (state.commissionPct / 100);
+  const units = Math.ceil(gci / avgComm);
+  const cosAmt = gci * (state.cosPercent / 100);
+  const expAmt = gci * (state.expensePercent / 100);
+
+  const sellerPct = state.sellerSplit / 100;
+  const buyerPct = (100 - state.sellerSplit) / 100;
+  const rShow = state.setShowPct > 0 ? state.setShowPct / 100 : 0.01;
+  const rTaken = state.apptToTakenPct > 0 ? state.apptToTakenPct / 100 : 0.01;
+  const rClose = state.takenToClosePct > 0 ? state.takenToClosePct / 100 : 0.01;
+
+  const lClose = Math.ceil(units * sellerPct);
+  const lTake = Math.ceil(lClose / rClose);
+  const lHeld = Math.ceil(lTake / rTaken);
+  const lSet = Math.ceil(lHeld / rShow);
+
+  const bClose = Math.ceil(units * buyerPct);
+  const bTake = Math.ceil(bClose / rClose);
+  const bHeld = Math.ceil(bTake / rTaken);
+  const bSet = Math.ceil(bHeld / rShow);
+
+  const dbNeed = Math.ceil((lHeld + bHeld) / 0.03);
+  const gap = Math.max(0, dbNeed - state.currentContacts);
+  const sprintDaily = Math.ceil(gap / 60);
+
+  const d = state.timeframe;
+  const monthly = {
+    lClose: lClose / d, lTake: lTake / d, lHeld: lHeld / d, lSet: lSet / d,
+    bClose: bClose / d, bTake: bTake / d, bHeld: bHeld / d, bSet: bSet / d,
+  };
+  const weekly = {
+    totalSet: (lSet + bSet) / d / 4,
+    lHeld: (lHeld / d) / 4,
+    bHeld: (bHeld / d) / 4,
+  };
+
+  const metClose = Math.floor(state.metContacts / 6);
+  const metGCI = metClose * avgComm;
+
+  const written = Math.ceil(units / 0.9);
+
+  const cosBreakdown = cosCats.map((c) => ({ ...c, amt: gci * (c.c / 100) }));
+  const opBreakdown = opCats.map((c) => ({ ...c, amt: gci * (c.c / 100) }));
+  const sumCos = cosBreakdown.reduce((s, c) => s + c.amt, 0);
+  const sumOp = opBreakdown.reduce((s, c) => s + c.amt, 0);
+  const totalCosPct = cosCats.reduce((s, c) => s + c.c, 0);
+  const totalOpPct = opCats.reduce((s, c) => s + c.c, 0);
+  const finalNet = gci - sumCos - sumOp;
+  const actualNetPct = 100 - state.cosPercent - state.expensePercent;
+
+  return {
+    gci, avgComm, units, cosAmt, expAmt,
+    listings: { close: lClose, take: lTake, held: lHeld, set: lSet, gci: gci * sellerPct },
+    buyers: { close: bClose, take: bTake, held: bHeld, set: bSet, gci: gci * buyerPct },
+    monthly, weekly,
+    db: {
+      movers: Math.floor(state.currentContacts * 0.06),
+      potentialAppts: Math.floor(state.currentContacts * 0.06 * 0.5),
+      totalApptGoal: lHeld + bHeld,
+      contactsNeeded: dbNeed,
+      gap, sprintDaily,
+    },
+    met: { closings: metClose, gci: metGCI },
+    lore: {
+      taken: lTake, takenVol: lTake * state.avgPrice,
+      written, writtenVol: written * state.avgPrice,
+      sold: lClose, soldVol: lClose * state.avgPrice,
+      closed: units, closedVol: units * state.avgPrice,
+    },
+    budget: { cosBreakdown, opBreakdown, sumCos, sumOp, totalCosPct, totalOpPct, finalNet, actualNetPct },
+  };
+}
+
+window.BizPlan = {
+  STATE_DEFAULTS,
+  COS_CATEGORIES_DEFAULT,
+  OP_CATEGORIES_DEFAULT,
+  fmtCurrency, fmtNum1, fmtInt,
+  distribute, rescaleBudget, computePlan,
+};
+</script>
+<script type="application/jsx-source" id="src-app">
+const { useState, useEffect, useMemo } = React;
+const { fmtCurrency, fmtNum1, fmtInt } = BizPlan;
+const D = BizPlan;
+
+// ============================================================
+// Reusable atoms
+// ============================================================
+
+function StatTile({ label, value, sub, accent, big }) {
+  const accents = {
+    gold:    { color: "var(--gold)", bg: "rgba(212,175,93,0.08)", border: "rgba(212,175,93,0.25)" },
+    rose:    { color: "#e76f7f",     bg: "rgba(231,111,127,0.06)", border: "rgba(231,111,127,0.22)" },
+    blue:    { color: "#7aa9ff",     bg: "rgba(122,169,255,0.06)", border: "rgba(122,169,255,0.22)" },
+    emerald: { color: "#5fc28a",     bg: "rgba(95,194,138,0.06)", border: "rgba(95,194,138,0.22)" },
+    plain:   { color: "var(--ink)",  bg: "transparent",            border: "var(--hairline)"      },
+  };
+  const a = accents[accent || "plain"];
+  return (
+    <div className="stat-tile" style={{ background: a.bg, borderColor: a.border }}>
+      <div className="stat-tile-label">{label}</div>
+      <div className="stat-tile-value" style={{ color: a.color, fontSize: big ? "2.4rem" : "1.65rem" }}>{value}</div>
+      {sub && <div className="stat-tile-sub">{sub}</div>}
+    </div>
+  );
+}
+
+function Slider({ label, value, min, max, step, onChange, format, accent }) {
+  const display = format ? format(value) : value;
+  const colors = { gold: "var(--gold)", rose: "#e76f7f", blue: "#7aa9ff", emerald: "#5fc28a", slate: "#94a3b8" };
+  const c = colors[accent || "gold"];
+  return (
+    <div className="slider-row">
+      <div className="slider-row-head">
+        <span className="slider-label">{label}</span>
+        <span className="slider-value" style={{ color: c }}>{display}</span>
+      </div>
+      <input
+        type="range"
+        min={min} max={max} step={step}
+        value={value}
+        onChange={(e) => onChange(parseFloat(e.target.value))}
+        style={{ "--thumb": c, "--fill": c, "--pct": `${((value - min) / (max - min)) * 100}%` }}
+        className="ms-range"
+      />
+    </div>
+  );
+}
+
+function NumberInput({ label, value, onChange, accent }) {
+  const colors = { gold: "var(--gold)", emerald: "#5fc28a", plain: "var(--ink)" };
+  return (
+    <label className="number-input">
+      <span>{label}</span>
+      <input
+        type="number"
+        value={value}
+        onChange={(e) => onChange(parseInt(e.target.value) || 0)}
+        style={{ color: colors[accent || "plain"] }}
+      />
+    </label>
+  );
+}
+
+// ============================================================
+// Wizard — guided 4-step intro
+// ============================================================
+
+function Wizard({ state, setState, onComplete }) {
+  const [step, setStep] = useState(0);
+  const steps = [
+    { title: "What's your income goal?", sub: "Start with the number that changes your life.", key: "goal" },
+    { title: "What does a deal look like?", sub: "Average sale price and commission set the math.", key: "deal" },
+    { title: "How do you do business?", sub: "Listing-side, buyer-side, or a mix?", key: "mix" },
+    { title: "Know your conversion?", sub: "If you don't, the defaults are solid. We'll refine later.", key: "conv" },
+  ];
+
+  const set = (k, v) => setState((s) => ({ ...s, [k]: v }));
+
+  return (
+    <div className="wizard-shell">
+      <div className="wizard-card">
+        <div className="wizard-progress">
+          {steps.map((_, i) => (
+            <div key={i} className={"wizard-dot " + (i <= step ? "on" : "")} />
+          ))}
+        </div>
+
+        <div className="wizard-eyebrow">Step {step + 1} of {steps.length}</div>
+        <h1 className="wizard-title">{steps[step].title}</h1>
+        <p className="wizard-sub">{steps[step].sub}</p>
+
+        <div className="wizard-body">
+          {step === 0 && (
+            <>
+              <div className="wizard-big-number" style={{ color: "var(--gold)" }}>
+                {fmtCurrency(state.profitGoal)}
+              </div>
+              <Slider
+                label="Net Income Goal"
+                value={state.profitGoal} min={50000} max={1000000} step={5000}
+                onChange={(v) => set("profitGoal", v)}
+                format={fmtCurrency} accent="gold"
+              />
+              <p className="wizard-coach">
+                This is what you keep — after every expense, every split, every dollar paid out.
+              </p>
+            </>
+          )}
+
+          {step === 1 && (
+            <>
+              <div className="wizard-two-col">
+                <div>
+                  <div className="wizard-big-number">{fmtCurrency(state.avgPrice)}</div>
+                  <Slider label="Average Sale Price" value={state.avgPrice} min={100000} max={1500000} step={10000}
+                    onChange={(v) => set("avgPrice", v)} format={fmtCurrency} accent="gold" />
+                </div>
+                <div>
+                  <div className="wizard-big-number">{state.commissionPct.toFixed(1)}%</div>
+                  <Slider label="Average Commission" value={state.commissionPct} min={1} max={5} step={0.1}
+                    onChange={(v) => set("commissionPct", v)} format={(v) => v.toFixed(1) + "%"} accent="gold" />
+                </div>
+              </div>
+              <div className="wizard-callout">
+                Average commission per closing: <strong>{fmtCurrency(state.avgPrice * state.commissionPct / 100)}</strong>
+              </div>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <div className="wizard-mix-display">
+                <div className="mix-side">
+                  <span className="mix-label">Listings</span>
+                  <span className="mix-pct">{state.sellerSplit}%</span>
+                </div>
+                <div className="mix-bar">
+                  <div className="mix-fill" style={{ width: state.sellerSplit + "%" }} />
+                </div>
+                <div className="mix-side right">
+                  <span className="mix-label">Buyers</span>
+                  <span className="mix-pct">{100 - state.sellerSplit}%</span>
+                </div>
+              </div>
+              <Slider label="Listing-Side %" value={state.sellerSplit} min={0} max={100} step={5}
+                onChange={(v) => set("sellerSplit", v)} format={(v) => v + "%"} accent="gold" />
+              <p className="wizard-coach">
+                Top producers tilt 60–70% to listings. Listings give you leverage — visibility, signs, sphere.
+              </p>
+            </>
+          )}
+
+          {step === 3 && (
+            <>
+              <Slider label="Set → Held" value={state.setShowPct} min={0} max={100} step={5}
+                onChange={(v) => set("setShowPct", v)} format={(v) => v + "%"} accent="gold" />
+              <Slider label="Held → Taken" value={state.apptToTakenPct} min={0} max={100} step={5}
+                onChange={(v) => set("apptToTakenPct", v)} format={(v) => v + "%"} accent="gold" />
+              <Slider label="Taken → Closed" value={state.takenToClosePct} min={0} max={100} step={5}
+                onChange={(v) => set("takenToClosePct", v)} format={(v) => v + "%"} accent="gold" />
+              <p className="wizard-coach">
+                Don't guess. Use last year's actuals if you have them. If not, 80/80/80 is a healthy starting point.
+              </p>
+            </>
+          )}
+        </div>
+
+        <div className="wizard-footer">
+          {step > 0 ? (
+            <button className="btn-ghost" onClick={() => setStep(step - 1)}>← Back</button>
+          ) : <span />}
+          {step < steps.length - 1 ? (
+            <button className="btn-primary" onClick={() => setStep(step + 1)}>Continue →</button>
+          ) : (
+            <button className="btn-primary" onClick={onComplete}>See My Plan →</button>
+          )}
+        </div>
+
+        <button className="wizard-skip" onClick={onComplete}>Skip — show me everything</button>
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+function Dashboard({ state, setState, cosCats, setCosCats, opCats, setOpCats, onRestart, theme, onToggleTheme }) {
+  const plan = useMemo(() => D.computePlan(state, cosCats, opCats), [state, cosCats, opCats]);
+  const [activeSection, setActiveSection] = useState("overview");
+
+  const set = (k, v) => setState((s) => ({ ...s, [k]: v }));
+
+  const handleAlloc = (source, val) => {
+    const next = D.distribute(state, source, val);
+    setState(next);
+    const { cosCats: nc, opCats: no } = D.rescaleBudget(cosCats, opCats, next.cosPercent, next.expensePercent);
+    setCosCats(nc);
+    setOpCats(no);
+  };
+
+  const updRow = (type, id, val) => {
+    const v = parseFloat(val) || 0;
+    if (type === "cos") setCosCats((arr) => arr.map((c) => c.id === id ? { ...c, c: v } : c));
+    else setOpCats((arr) => arr.map((c) => c.id === id ? { ...c, c: v } : c));
+  };
+
+  const emailResults = () => {
+    const body = `MY REAL ESTATE BUSINESS PLAN — Mindshare\n\nGOAL TIMEFRAME: ${state.timeframe} months\nNET INCOME GOAL: ${D.fmtCurrency(state.profitGoal)}\n\n— ECONOMIC MODEL —\nTotal GCI Needed: ${D.fmtCurrency(plan.gci)}\nClosed Units: ${plan.units}\nAvg Commission: ${D.fmtCurrency(plan.avgComm)}\nBusiness Mix: ${state.sellerSplit}% Listings / ${100-state.sellerSplit}% Buyers\n\n— ANNUAL FUNNEL —\nListings: Set ${plan.listings.set} → Held ${plan.listings.held} → Taken ${plan.listings.take} → Closed ${plan.listings.close}\nBuyers:   Set ${plan.buyers.set} → Held ${plan.buyers.held} → Taken ${plan.buyers.take} → Closed ${plan.buyers.close}\n\n— WEEKLY TARGETS —\nAppointments to set: ${D.fmtNum1(plan.weekly.totalSet)} per week\n\n— DATABASE —\nCurrent Contacts: ${state.currentContacts}\nContacts Needed: ${plan.db.contactsNeeded}\nGap: ${plan.db.gap}\nDaily Adds (90 day sprint): ${plan.db.sprintDaily}\n\n— BUDGET —\nCost of Sales: ${D.fmtCurrency(plan.budget.sumCos)}\nOperating Expenses: ${D.fmtCurrency(plan.budget.sumOp)}\nTarget Net Income: ${D.fmtCurrency(plan.budget.finalNet)}\n\nResources: mindshareofficial.com`;
+    window.location.href = `mailto:?subject=My Real Estate Business Plan&body=${encodeURIComponent(body)}`;
+  };
+
+  return (
+    <div className="dash">
+      {/* Top Bar */}
+      <header className="dash-header">
+        <div className="dash-header-inner">
+          <div className="brand">
+            <div className="brand-mark">M</div>
+            <div>
+              <div className="brand-name">MINDSHARE</div>
+              <div className="brand-tag">Business Plan</div>
+            </div>
+          </div>
+          <div className="header-actions">
+            <select
+              value={state.timeframe}
+              onChange={(e) => set("timeframe", parseInt(e.target.value))}
+              className="header-select"
+            >
+              <option value={12}>12 Month Plan</option>
+              <option value={6}>6 Month Plan</option>
+              <option value={3}>3 Month Plan</option>
+              <option value={1}>1 Month Plan</option>
+            </select>
+            <button className="btn-ghost-sm" onClick={onToggleTheme} aria-label="Toggle theme" title="Toggle theme">
+              {theme === "dark" ? "Light" : "Dark"}
+            </button>
+            <button className="btn-ghost-sm" onClick={onRestart}>↺ Restart Wizard</button>
+            <button className="btn-primary-sm" onClick={emailResults}>Email My Plan</button>
+          </div>
+        </div>
+      </header>
+
+      <div className="dash-body">
+        {/* Sidebar */}
+        <aside className="dash-side">
+          <SectionNav active={activeSection} onChange={setActiveSection} />
+          <div className="side-block">
+            <div className="side-block-title">Your Goal</div>
+            <Slider label="Net Income" value={state.profitGoal} min={50000} max={1000000} step={5000}
+              onChange={(v) => set("profitGoal", v)} format={D.fmtCurrency} accent="gold" />
+            <Slider label="Avg Sale Price" value={state.avgPrice} min={100000} max={1500000} step={10000}
+              onChange={(v) => set("avgPrice", v)} format={D.fmtCurrency} accent="slate" />
+            <Slider label="Commission %" value={state.commissionPct} min={1} max={5} step={0.1}
+              onChange={(v) => set("commissionPct", v)} format={(v) => v.toFixed(1) + "%"} accent="slate" />
+            <Slider label="Listing Mix" value={state.sellerSplit} min={0} max={100} step={5}
+              onChange={(v) => set("sellerSplit", v)} format={(v) => `${v}% / ${100-v}%`} accent="gold" />
+          </div>
+
+          <div className="side-block">
+            <div className="side-block-title">Financial Allocation</div>
+            <div className="alloc-bar">
+              <div style={{ width: state.profitMargin + "%", background: "#5fc28a" }} title={`Profit ${state.profitMargin}%`} />
+              <div style={{ width: state.cosPercent + "%", background: "#e76f7f" }} title={`COS ${state.cosPercent}%`} />
+              <div style={{ width: state.expensePercent + "%", background: "#7aa9ff" }} title={`Exp ${state.expensePercent}%`} />
+            </div>
+            <Slider label="Profit Margin" value={state.profitMargin} min={0} max={100} step={1}
+              onChange={(v) => handleAlloc("profit", v)} format={(v) => v + "%"} accent="emerald" />
+            <Slider label="Cost of Sales" value={state.cosPercent} min={0} max={100} step={1}
+              onChange={(v) => handleAlloc("cos", v)} format={(v) => v + "%"} accent="rose" />
+            <Slider label="Expenses" value={state.expensePercent} min={0} max={100} step={1}
+              onChange={(v) => handleAlloc("exp", v)} format={(v) => v + "%"} accent="blue" />
+          </div>
+
+          <div className="side-block">
+            <div className="side-block-title">Conversion Rates</div>
+            <Slider label="Set → Held" value={state.setShowPct} min={0} max={100} step={5}
+              onChange={(v) => set("setShowPct", v)} format={(v) => v + "%"} accent="gold" />
+            <Slider label="Held → Taken" value={state.apptToTakenPct} min={0} max={100} step={5}
+              onChange={(v) => set("apptToTakenPct", v)} format={(v) => v + "%"} accent="gold" />
+            <Slider label="Taken → Closed" value={state.takenToClosePct} min={0} max={100} step={5}
+              onChange={(v) => set("takenToClosePct", v)} format={(v) => v + "%"} accent="gold" />
+          </div>
+        </aside>
+
+        {/* Main */}
+        <main className="dash-main">
+          <Hero plan={plan} state={state} />
+          <Section id="overview" eyebrow="01 — The Number" title="Your path to clarity">
+            <div className="grid-4">
+              <StatTile label="Total GCI Goal" value={D.fmtCurrency(plan.gci)} sub="To hit your net income" accent="gold" big />
+              <StatTile label="Avg Commission" value={D.fmtCurrency(plan.avgComm)} sub="Per closing" accent="plain" />
+              <StatTile label="Cost of Sales" value={D.fmtCurrency(plan.cosAmt)} sub={`${state.cosPercent}% of GCI`} accent="rose" />
+              <StatTile label="Operating Expenses" value={D.fmtCurrency(plan.expAmt)} sub={`${state.expensePercent}% of GCI`} accent="blue" />
+            </div>
+          </Section>
+
+          <Section id="funnel" eyebrow="02 — The Activity" title={state.timeframe === 12 ? "Your annual production" : `Your ${state.timeframe}-month production`}>
+            <div className="grid-2">
+              <FunnelCard side="listings" data={plan.listings} pct={state.sellerSplit} accent="dark" />
+              <FunnelCard side="buyers" data={plan.buyers} pct={100 - state.sellerSplit} accent="gold" />
+            </div>
+          </Section>
+
+          <Section id="cadence" eyebrow="03 — The Rhythm" title="Monthly & weekly cadence">
+            <div className="grid-3">
+              <CadenceCard title="Monthly Listings" rows={[
+                ["Closed", D.fmtNum1(plan.monthly.lClose)],
+                ["Taken", D.fmtNum1(plan.monthly.lTake)],
+                ["Held", D.fmtNum1(plan.monthly.lHeld)],
+                ["Set", D.fmtNum1(plan.monthly.lSet), true],
+              ]} />
+              <CadenceCard title="Monthly Buyers" rows={[
+                ["Closed", D.fmtNum1(plan.monthly.bClose)],
+                ["Taken", D.fmtNum1(plan.monthly.bTake)],
+                ["Held", D.fmtNum1(plan.monthly.bHeld)],
+                ["Set", D.fmtNum1(plan.monthly.bSet), true],
+              ]} />
+              <div className="weekly-card">
+                <div className="weekly-eyebrow">Weekly target</div>
+                <div className="weekly-big">{D.fmtNum1(plan.weekly.totalSet)}</div>
+                <div className="weekly-label">Appointments to set every week</div>
+                <div className="weekly-split">
+                  <div><span>Listings held</span><strong>{D.fmtNum1(plan.weekly.lHeld)}</strong></div>
+                  <div><span>Buyers held</span><strong>{D.fmtNum1(plan.weekly.bHeld)}</strong></div>
+                </div>
+              </div>
+            </div>
+          </Section>
+
+          <Section id="database" eyebrow="04 — The Engine" title="Your database is your business">
+            <div className="grid-2">
+              <div className="card">
+                <h3 className="card-title">Database Health</h3>
+                <div className="db-inputs">
+                  <NumberInput label="Current Contacts (full info)" value={state.currentContacts}
+                    onChange={(v) => set("currentContacts", v)} accent="plain" />
+                  <NumberInput label="Met Contacts" value={state.metContacts}
+                    onChange={(v) => set("metContacts", v)} accent="emerald" />
+                </div>
+                <div className="db-grid">
+                  <MiniStat label="6% Movers" value={D.fmtInt(plan.db.movers)} />
+                  <MiniStat label="Potential Deals" value={D.fmtInt(plan.db.potentialAppts)} />
+                </div>
+                <div className="db-rows">
+                  <DbRow label="Annual Appts Needed" value={D.fmtInt(plan.db.totalApptGoal)} />
+                  <DbRow label="Contacts Needed" value={D.fmtInt(plan.db.contactsNeeded)} accent="gold" />
+                  <DbRow label="Gap to Goal" value={D.fmtInt(plan.db.gap)} accent="rose" bold />
+                </div>
+                <div className="sprint-banner">
+                  <div>
+                    <div className="sprint-label">90-Day Sprint</div>
+                    <div className="sprint-sub">Daily contacts to add</div>
+                  </div>
+                  <div className="sprint-num">{plan.db.sprintDaily}</div>
+                </div>
+              </div>
+
+              <div className="card">
+                <h3 className="card-title">The Power of MET</h3>
+                <p className="card-sub">A contact you've actually met converts at roughly <strong>1 in 6</strong>. This is the highest-return work in your business.</p>
+                <div className="met-grid">
+                  <div className="met-tile">
+                    <div className="met-label">Potential closings</div>
+                    <div className="met-val">{D.fmtInt(plan.met.closings)}</div>
+                    <div className="met-sub">From your METs alone</div>
+                  </div>
+                  <div className="met-tile gold">
+                    <div className="met-label">Potential GCI</div>
+                    <div className="met-val">{D.fmtCurrency(plan.met.gci)}</div>
+                    <div className="met-sub">In hidden income</div>
+                  </div>
+                </div>
+                <h4 className="card-subtitle">Language of Real Estate</h4>
+                <div className="lore-grid">
+                  <LoreTile label="Listings Taken" units={plan.lore.taken} vol={plan.lore.takenVol} />
+                  <LoreTile label="Contracts Written" units={plan.lore.written} vol={plan.lore.writtenVol} />
+                  <LoreTile label="Listings Sold" units={plan.lore.sold} vol={plan.lore.soldVol} />
+                  <LoreTile label="Total Closed" units={plan.lore.closed} vol={plan.lore.closedVol} dark />
+                </div>
+              </div>
+            </div>
+          </Section>
+
+          <Section id="budget" eyebrow="05 — The Model" title="MREA Budget Model">
+            <div className="budget-card">
+              <div className="budget-cols">
+                <BudgetTable
+                  title="Cost of Sales" tone="rose"
+                  benchmark={D.fmtCurrency(plan.cosAmt)}
+                  cats={plan.budget.cosBreakdown}
+                  totalPct={plan.budget.totalCosPct}
+                  totalAmt={plan.budget.sumCos}
+                  onChange={(id, v) => updRow("cos", id, v)}
+                />
+                <BudgetTable
+                  title="Operating Expenses" tone="blue"
+                  benchmark={D.fmtCurrency(plan.expAmt)}
+                  cats={plan.budget.opBreakdown}
+                  totalPct={plan.budget.totalOpPct}
+                  totalAmt={plan.budget.sumOp}
+                  onChange={(id, v) => updRow("op", id, v)}
+                />
+              </div>
+              <div className="budget-bottom">
+                <div className="bb-stat"><span>Total Cost of Sales</span><strong style={{ color: "#e76f7f" }}>{D.fmtCurrency(plan.budget.sumCos)}</strong></div>
+                <div className="bb-stat"><span>Total Expenses</span><strong style={{ color: "#7aa9ff" }}>{D.fmtCurrency(plan.budget.sumOp)}</strong></div>
+                <div className="bb-stat highlight">
+                  <span>Target Net Income</span>
+                  <strong>{D.fmtCurrency(plan.budget.finalNet)}</strong>
+                  <span className="bb-sub">{plan.budget.actualNetPct.toFixed(1)}% actual</span>
+                </div>
+              </div>
+            </div>
+          </Section>
+
+          <footer className="dash-footer">
+            <div>This is not about motivation. This is about strategy, execution, and consistency.</div>
+            <div className="footer-sub">Mindshare · Kevin Allen Jones · mindshareofficial.com</div>
+          </footer>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+// -------- Sub-components --------
+
+function SectionNav({ active, onChange }) {
+  const items = [
+    ["overview", "Overview"],
+    ["funnel", "Production"],
+    ["cadence", "Cadence"],
+    ["database", "Database"],
+    ["budget", "Budget"],
+  ];
+  return (
+    <nav className="section-nav">
+      {items.map(([k, label]) => (
+        <a key={k} href={`#${k}`} className={"nav-link " + (active === k ? "on" : "")}
+           onClick={() => onChange(k)}>
+          <span className="nav-num">{String(items.findIndex(i => i[0] === k) + 1).padStart(2, "0")}</span>
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function Hero({ plan, state }) {
+  return (
+    <div className="hero">
+      <div className="hero-eyebrow">Your path to {D.fmtCurrency(state.profitGoal)}</div>
+      <h1 className="hero-title">
+        Earn <span className="gold">{D.fmtCurrency(plan.gci)}</span> in GCI<br />
+        across <span className="gold">{plan.units}</span> closings
+      </h1>
+      <p className="hero-sub">
+        Every number on this page is connected. Move one slider and watch the whole plan re-balance —
+        because real planning isn't a worksheet, it's a system.
+      </p>
+    </div>
+  );
+}
+
+function Section({ id, eyebrow, title, children }) {
+  return (
+    <section id={id} className="section">
+      <div className="section-head">
+        <div className="section-eyebrow">{eyebrow}</div>
+        <h2 className="section-title">{title}</h2>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function FunnelCard({ side, data, pct, accent }) {
+  const isListings = side === "listings";
+  return (
+    <div className={"funnel-card " + accent}>
+      <div className="funnel-head">
+        <div>
+          <div className="funnel-side">{isListings ? "Listings" : "Buyers"}</div>
+          <div className="funnel-pct">{pct}% of business</div>
+        </div>
+        <div className="funnel-gci">{D.fmtCurrency(data.gci)}</div>
+      </div>
+      <div className="funnel-rows">
+        <FunnelRow label="Set Appointments" value={data.set} top />
+        <FunnelRow label="Held Appointments" value={data.held} />
+        <FunnelRow label="Taken (signed)" value={data.take} />
+        <FunnelRow label="Closed Units" value={data.close} highlight />
+      </div>
+    </div>
+  );
+}
+
+function FunnelRow({ label, value, highlight, top }) {
+  return (
+    <div className={"funnel-row " + (highlight ? "hl " : "") + (top ? "top " : "")}>
+      <span className="funnel-row-label">{label}</span>
+      <span className="funnel-row-value">{D.fmtInt(value)}</span>
+    </div>
+  );
+}
+
+function CadenceCard({ title, rows }) {
+  return (
+    <div className="cadence-card">
+      <div className="cadence-title">{title}</div>
+      {rows.map(([label, val, hl], i) => (
+        <div key={i} className={"cadence-row " + (hl ? "hl" : "")}>
+          <span>{label}</span><strong>{val}</strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MiniStat({ label, value }) {
+  return (
+    <div className="mini-stat">
+      <div className="mini-label">{label}</div>
+      <div className="mini-val">{value}</div>
+    </div>
+  );
+}
+
+function DbRow({ label, value, accent, bold }) {
+  const colors = { gold: "var(--gold)", rose: "#e76f7f" };
+  return (
+    <div className="db-row">
+      <span>{label}</span>
+      <strong style={{ color: colors[accent] || "var(--ink)", fontWeight: bold ? 800 : 700 }}>{value}</strong>
+    </div>
+  );
+}
+
+function LoreTile({ label, units, vol, dark }) {
+  return (
+    <div className={"lore-tile " + (dark ? "dark" : "")}>
+      <div className="lore-label">{label}</div>
+      <div className="lore-units">{D.fmtInt(units)}</div>
+      <div className="lore-vol">{D.fmtCurrency(vol)}</div>
+    </div>
+  );
+}
+
+function BudgetTable({ title, tone, benchmark, cats, totalPct, totalAmt, onChange }) {
+  return (
+    <div className={"budget-table tone-" + tone}>
+      <div className="bt-head">
+        <span>{title}</span>
+        <span className="bt-bench">Benchmark: {benchmark}</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th className="ta-c">MREA</th>
+            <th className="ta-c">My %</th>
+            <th className="ta-r">Budget</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cats.map((c) => (
+            <tr key={c.id}>
+              <td>{c.n}</td>
+              <td className="ta-c muted">{c.m}%</td>
+              <td className="ta-c">
+                <input type="number" value={c.c} step="0.1"
+                  onChange={(e) => onChange(c.id, e.target.value)} />
+              </td>
+              <td className="ta-r mono">{D.fmtCurrency(c.amt)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>TOTAL</td>
+            <td />
+            <td className="ta-c">{totalPct.toFixed(1)}%</td>
+            <td className="ta-r">{D.fmtCurrency(totalAmt)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+}
+
+
+
+// Persist user state across browser sessions so the calculator remembers numbers
+// the next time they visit. Best-effort — silently skips if storage is unavailable
+// (private browsing, embedded iframe with restricted storage, etc.).
+const STORAGE_KEY = "mindshare-business-plan-v1";
+function loadPersisted() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function savePersisted(p) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) { /* ignore */ }
+}
+
+function App() {
+  const persisted = useMemo(loadPersisted, []);
+
+  const [theme, setTheme] = useState(persisted && persisted.theme ? persisted.theme : "dark");
+  const [state, setState] = useState(persisted && persisted.state ? persisted.state : { ...BizPlan.STATE_DEFAULTS });
+  const [cosCats, setCosCats] = useState(persisted && persisted.cosCats ? persisted.cosCats : BizPlan.COS_CATEGORIES_DEFAULT.map(c => ({ ...c })));
+  const [opCats, setOpCats] = useState(persisted && persisted.opCats ? persisted.opCats : BizPlan.OP_CATEGORIES_DEFAULT.map(c => ({ ...c })));
+  const [view, setView] = useState(persisted && persisted.wizardCompleted ? "dashboard" : "wizard");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    savePersisted({ theme, state, cosCats, opCats, wizardCompleted: view === "dashboard" });
+  }, [theme, state, cosCats, opCats, view]);
+
+  return (
+    <>
+      {view === "wizard" ? (
+        <Wizard state={state} setState={setState} onComplete={() => setView("dashboard")} />
+      ) : (
+        <Dashboard
+          state={state} setState={setState}
+          cosCats={cosCats} setCosCats={setCosCats}
+          opCats={opCats} setOpCats={setOpCats}
+          onRestart={() => setView("wizard")}
+          theme={theme}
+          onToggleTheme={() => setTheme(t => t === "dark" ? "light" : "dark")}
+        />
+      )}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+<script>
+(function(){
+  function runJsx(srcId) {
+    var node = document.getElementById(srcId);
+    if (!node) return;
+    var src = node.textContent;
+    var out;
+    try {
+      out = Babel.transform(src, { presets: ['react'] }).code;
+    } catch (e) {
+      console.error('Transform failed for ' + srcId + ': ' + e.message);
+      return;
+    }
+    var s = document.createElement('script');
+    s.textContent = '(function(){\n' + out + '\n})();';
+    document.head.appendChild(s);
+  }
+  runJsx('src-app');
+})();
+</script>
+</body>
+</html>
